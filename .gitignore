@@ -23,3 +23,7 @@ dist/
 .idea/
 Thumbs.db
 .DS_Store
+
+# Logs
+logs/
+logs-teste/

@@ -3,13 +3,13 @@
 Marque `[x]` ao concluir. Cada tarefa vira uma branch e um Pull Request.
 
 ## Etapa 0: Esqueleto
-- [ ] 0.1 Criar backend FastAPI com estrutura de módulos, configuração por `.env` e `.env.example`
-- [ ] 0.2 Configurar SQLAlchemy e Alembic com SQLite
-- [ ] 0.3 Implementar usuários, login com hash de senha e token JWT (R1)
-- [ ] 0.4 Criar comando de configuração inicial para o primeiro usuário
-- [ ] 0.5 Criar frontend React + TypeScript + Vite com tela de login e layout base
-- [ ] 0.6 Registrar log de erros e `audit_log` base (R10)
-- [ ] 0.7 Documentar no README como instalar e rodar
+- [x] 0.1 Criar backend FastAPI com estrutura de módulos, configuração por `.env` e `.env.example`
+- [x] 0.2 Configurar SQLAlchemy e Alembic com SQLite
+- [x] 0.3 Implementar usuários, login com hash de senha e token JWT (R1)
+- [x] 0.4 Criar comando de configuração inicial para o primeiro usuário
+- [x] 0.5 Criar frontend React + TypeScript + Vite com tela de login e layout base
+- [x] 0.6 Registrar log de erros e `audit_log` base (R10)
+- [x] 0.7 Documentar no README como instalar e rodar
 
 ## Etapa 1: Produtos e ambientes
 - [ ] 1.1 CRUD de produtos (R2)
