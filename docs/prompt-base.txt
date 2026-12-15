@@ -1,0 +1,509 @@
+PROMPT BASE — Plataforma Inteligente de Validação de Deploys
+
+1. Objetivo do projeto
+
+Quero desenvolver uma aplicação web que funcione como uma central de
+gerenciamento, execução e validação de testes pós-deploy.
+
+O objetivo é verificar se os principais processos de uma aplicação
+continuam funcionando corretamente após uma publicação, identificando
+regressões, falhas e alterações inesperadas.
+
+A primeira versão atenderá a um único produto, mas a arquitetura deverá
+nascer preparada para suportar vários produtos no futuro. Cada produto
+poderá ter seus próprios ambientes, módulos, testes, arquivos de
+referência, configurações e histórico.
+
+A aplicação deve evoluir gradualmente. Não implemente todas as
+funcionalidades de uma vez: primeiro vamos validar a arquitetura e
+construir um MVP funcional.
+
+2. Conceitos centrais
+
+A solução deverá organizar o trabalho em torno de quatro conceitos:
+
+-   Produto: sistema que será validado.
+-   Deploy: publicação específica de uma versão de um produto em
+    determinado ambiente.
+-   Teste: procedimento reutilizável que verifica um comportamento ou
+    processo.
+-   Execução: ocorrência de um teste dentro de um deploy, com resultado,
+    evidências e histórico próprios.
+
+Um deploy poderá reunir dois grupos de testes:
+
+1.  Testes padrões de regressão: verificam se os principais processos do
+    produto continuam funcionando.
+2.  Testes específicos do deploy: verificam funcionalidades, melhorias e
+    correções relacionadas às demandas que estão sendo publicadas.
+
+Os testes padrões devem ser reutilizáveis. Cada execução deverá
+preservar a versão do teste utilizada, para que alterações futuras na
+definição do teste não modifiquem o histórico de validações anteriores.
+
+3. Escopo funcional desejado
+
+3.1. Gerenciamento de produtos
+
+Permitir cadastrar produtos e suas informações:
+
+-   Nome e descrição.
+-   Ambientes disponíveis, como Desenvolvimento, Homologação e Produção.
+-   Endereços de acesso aos ambientes.
+-   Configurações específicas.
+-   Módulos e funcionalidades.
+-   Biblioteca de testes.
+-   Histórico de deploys e validações.
+
+A estrutura deve permitir adicionar novos produtos sem precisar
+reconstruir os módulos centrais.
+
+3.2. Gerenciamento de deploys
+
+Permitir registrar cada deploy com:
+
+-   Produto.
+-   Versão ou identificador.
+-   Ambiente de destino.
+-   Data da publicação.
+-   Responsável.
+-   Descrição das alterações.
+-   Demandas relacionadas.
+-   Status da validação.
+
+Status sugeridos:
+
+-   Aguardando validação.
+-   Em validação.
+-   Aprovado com ressalvas.
+-   Aprovado.
+-   Reprovado.
+
+Manter histórico dos deploys, execuções, resultados, responsáveis e
+evidências.
+
+3.3. Biblioteca de testes
+
+Criar uma biblioteca de testes reutilizáveis, organizada por produto,
+módulo e categoria.
+
+Cada teste deverá poder conter:
+
+-   Nome e descrição.
+-   Objetivo.
+-   Módulo ou funcionalidade.
+-   Pré-requisitos.
+-   Passo a passo.
+-   Resultado esperado.
+-   Arquivos necessários.
+-   Evidências esperadas.
+-   Criticidade: Crítica, Alta, Média ou Baixa.
+-   Tempo estimado.
+-   Tipo de execução: manual, automatizada ou parcialmente automatizada.
+-   Versão e histórico de alterações.
+
+Exemplos de categorias:
+
+-   Autenticação e acesso.
+-   Gerenciamento de usuários.
+-   Upload de arquivos.
+-   Processamento.
+-   Edição de conteúdo.
+-   Exportação.
+-   Integrações.
+-   Funcionalidades específicas do produto.
+
+3.4. Execução manual de testes — prioridade do MVP
+
+Na primeira versão, os testes serão executados manualmente.
+
+O usuário deverá conseguir:
+
+1.  Abrir um teste associado a um deploy.
+2.  Consultar as instruções e os resultados esperados.
+3.  Baixar arquivos-base ou outros materiais necessários.
+4.  Executar o processo manualmente no produto.
+5.  Enviar os arquivos resultantes.
+6.  Registrar o resultado.
+7.  Adicionar observações e evidências, como capturas de tela e
+    arquivos.
+8.  Consultar o histórico da execução.
+
+Resultados possíveis:
+
+-   Aprovado.
+-   Reprovado.
+-   Bloqueado.
+-   Não executado.
+-   Aprovado com ressalvas.
+
+A interface deverá facilitar a identificação do que está pendente, em
+andamento ou concluído.
+
+3.5. Arquivos de referência e comparação — evolução planejada
+
+A aplicação deverá permitir manter arquivos-base que representem
+resultados esperados de determinados processos.
+
+Exemplo:
+
+-   Arquivo de entrada: livro_original.zip.
+-   Arquivo de referência: livro_referencia.zip.
+-   Arquivo produzido após o deploy: livro_exportado.zip.
+
+O usuário deverá poder baixar os arquivos de referência e enviar os
+arquivos produzidos durante a execução. Em uma etapa posterior, o
+sistema realizará comparações automáticas.
+
+Tipos de comparação a considerar:
+
+-   ZIP e estrutura de diretórios.
+-   HTML.
+-   XML.
+-   JSON.
+-   CSS.
+-   Imagens, quando aplicável.
+
+Para ZIP, identificar arquivos adicionados, removidos ou modificados e,
+quando possível, comparar o conteúdo interno.
+
+Para HTML e formatos textuais, oferecer comparação estrutural e de
+conteúdo, com possibilidade de ignorar diferenças irrelevantes, como
+formatação ou espaços, conforme regras configuráveis.
+
+O resultado deverá apresentar arquivos idênticos, adicionados, removidos
+ou modificados, diferenças encontradas e visualização do antes e depois.
+
+O mecanismo de comparação deverá ser independente dos módulos de deploy
+e execução, para que possa ser reutilizado por outras funcionalidades.
+
+3.6. Integração com JIRA — evolução planejada
+
+Integrar a aplicação ao JIRA para identificar as demandas previstas em
+cada deploy.
+
+Possibilidades:
+
+-   Consultar itens por projeto, versão ou release.
+-   Recuperar chave, título, descrição, tipo, responsável e status.
+-   Identificar tarefas, bugs, melhorias e histórias.
+-   Associar demandas a um deploy.
+-   Sinalizar itens que ainda não estejam concluídos.
+-   Montar um checklist de validação específico do deploy.
+-   Relacionar demandas a testes existentes ou criar testes específicos.
+
+As demandas do JIRA devem complementar, e não substituir, a biblioteca
+de testes padrões.
+
+A integração deverá ser desacoplada, segura e configurável por produto
+ou projeto.
+
+3.7. Release Notes — evolução planejada
+
+Gerar Release Notes padronizados com base nos itens associados a um
+deploy.
+
+O documento poderá conter:
+
+-   Produto e versão.
+-   Data do deploy.
+-   Resumo das alterações.
+-   Novas funcionalidades.
+-   Melhorias.
+-   Correções de bugs.
+-   Observações relevantes.
+
+A IA poderá ajudar a transformar descrições técnicas em textos claros e
+organizados. O conteúdo deverá ser revisado, editado e aprovado por uma
+pessoa antes da publicação.
+
+Manter histórico das versões geradas e aprovadas.
+
+3.8. Inteligência artificial e base de conhecimento — visão futura
+
+Planejar uma camada de IA que possa consultar uma base de conhecimento
+sobre cada produto.
+
+Fontes possíveis:
+
+-   Documentação técnica e funcional.
+-   Regras de negócio.
+-   Descrição dos módulos e fluxos.
+-   Casos de teste.
+-   Histórico de bugs e problemas conhecidos.
+-   Histórico de deploys e correções.
+-   Resultados de validações.
+
+Possíveis usos futuros:
+
+-   Sugerir testes a partir das demandas do JIRA.
+-   Identificar possíveis impactos de alterações.
+-   Recomendar cenários de regressão.
+-   Ajudar a analisar divergências de arquivos.
+-   Sugerir possíveis causas de falhas.
+-   Auxiliar na criação e manutenção de casos de teste.
+-   Consultar problemas semelhantes já registrados.
+
+Estudar futuramente a disponibilização do conhecimento por meio de um
+servidor MCP (Model Context Protocol), para que outros agentes e
+ferramentas possam consultar informações autorizadas da plataforma.
+
+A IA deverá apresentar justificativas e referências para suas sugestões
+sempre que possível. Não deverá aprovar deploys automaticamente no MVP.
+
+3.9. Automação de testes via navegador — visão futura
+
+Preparar a arquitetura para integrar ferramentas de automação de
+navegador, como Playwright, ou soluções equivalentes.
+
+No futuro, a automação poderá:
+
+-   Acessar o sistema e realizar login.
+-   Navegar pelos módulos.
+-   Preencher formulários.
+-   Fazer uploads e downloads.
+-   Executar operações.
+-   Acompanhar processamentos.
+-   Verificar mensagens e resultados.
+-   Capturar evidências.
+-   Registrar resultados automaticamente.
+
+Os testes deverão ser modelados desde o início para permitir uma
+evolução de execução manual para parcialmente automatizada ou
+automatizada, sem exigir a reconstrução da biblioteca.
+
+A automação deverá respeitar permissões, ambientes autorizados e
+controles de segurança.
+
+3.10. Dashboard
+
+Apresentar uma visão geral com:
+
+-   Deploys recentes.
+-   Deploys aguardando validação.
+-   Deploys aprovados e reprovados.
+-   Testes pendentes, executados e bloqueados.
+-   Taxa de aprovação.
+-   Problemas encontrados.
+-   Histórico de validações.
+
+Permitir filtrar as informações por produto, ambiente, período e versão.
+
+4. Fluxo esperado de validação
+
+1.  Criar ou registrar um deploy.
+2.  Selecionar o produto, versão e ambiente.
+3.  Montar o checklist com testes padrões e testes específicos.
+4.  Executar os testes manualmente.
+5.  Baixar arquivos-base e materiais de apoio.
+6.  Realizar os processos no produto.
+7.  Anexar resultados, observações e evidências.
+8.  Comparar arquivos quando o recurso estiver disponível.
+9.  Consolidar os resultados e tratar falhas.
+10. Registrar a decisão final e o responsável pela aprovação.
+
+A aprovação final deverá ser humana. A aplicação poderá fornecer
+indicadores e recomendações, mas não deverá declarar um deploy aprovado
+apenas com base em uma conclusão da IA.
+
+5. Arquitetura e requisitos técnicos
+
+Propor uma arquitetura modular, escalável e de fácil manutenção,
+considerando:
+
+-   Frontend e backend com responsabilidades bem definidas.
+-   API organizada e documentada.
+-   Banco de dados relacional.
+-   Autenticação e controle de permissões.
+-   Armazenamento de arquivos-base, resultados e evidências.
+-   Histórico e rastreabilidade das operações.
+-   Logs e tratamento de erros.
+-   Integrações externas desacopladas.
+-   Suporte a múltiplos produtos.
+-   Possibilidade de adicionar novos tipos de teste e comparadores.
+
+A escolha da stack deverá considerar produtividade, simplicidade de
+manutenção, segurança e possibilidade de expansão. Não assumir
+tecnologias sem antes apresentar justificativas e alternativas.
+
+6. Plano de desenvolvimento
+
+Fase 1 — MVP: gestão e execução manual
+
+Prioridades:
+
+1.  Cadastro de produtos e ambientes.
+2.  Cadastro e organização dos testes padrões.
+3.  Cadastro de deploys.
+4.  Associação de testes a deploys.
+5.  Interface de execução manual.
+6.  Download de arquivos de referência.
+7.  Upload de resultados e evidências.
+8.  Registro dos resultados.
+9.  Dashboard básico.
+10. Histórico de validações.
+
+Fase 2 — Comparação de arquivos
+
+1.  Comparação de ZIP e diretórios.
+2.  Comparação de HTML, XML e JSON.
+3.  Visualização das diferenças.
+4.  Associação das comparações aos testes.
+5.  Histórico dos resultados.
+
+Fase 3 — Integração com JIRA
+
+1.  Conexão segura.
+2.  Consulta de versões e demandas.
+3.  Associação de demandas aos deploys.
+4.  Checklist específico do deploy.
+5.  Relação entre demandas e casos de teste.
+
+Fase 4 — Release Notes
+
+1.  Geração padronizada.
+2.  Aproveitamento das informações do JIRA.
+3.  Apoio de IA para organização dos textos.
+4.  Revisão e aprovação humana.
+5.  Histórico das publicações.
+
+Fase 5 — IA e base de conhecimento
+
+1.  Estrutura de armazenamento do conhecimento.
+2.  Indexação de documentação.
+3.  Consulta contextualizada.
+4.  Sugestões de testes e análise de impacto.
+5.  Apoio à análise de divergências.
+6.  Preparação para integração via MCP.
+
+Fase 6 — Automação
+
+1.  Integração com Playwright ou ferramenta equivalente.
+2.  Execução automatizada dos fluxos.
+3.  Captura de evidências.
+4.  Registro automático dos resultados.
+5.  Execução assistida por agentes de IA, quando apropriado.
+
+7. Diretrizes para iniciar o desenvolvimento com IA
+
+Antes de escrever código:
+
+1.  Analise este documento e identifique dúvidas, lacunas e requisitos
+    que precisem ser esclarecidos.
+2.  Proponha a arquitetura técnica e justifique as escolhas.
+3.  Sugira a stack tecnológica, considerando alternativas.
+4.  Defina os módulos e suas responsabilidades.
+5.  Proponha o modelo inicial do banco de dados e seus relacionamentos.
+6.  Apresente a estrutura de pastas.
+7.  Identifique riscos e decisões que possam dificultar a expansão.
+8.  Defina o escopo exato do MVP e um plano de entregas incrementais.
+
+Não implemente todas as fases de uma vez. Primeiro apresente a proposta
+de arquitetura e o planejamento para validação.
+
+Depois da aprovação, desenvolva o MVP em etapas pequenas e funcionais.
+Ao final de cada etapa, apresente o que foi implementado, como testar e
+quais decisões ou pendências permanecem.
+
+Não invente integrações, credenciais, endpoints ou comportamentos do
+produto. Quando faltar informação, pergunte antes de assumir.
+
+8. Critério de sucesso do MVP
+
+O MVP será considerado útil quando for possível:
+
+-   Cadastrar um produto e seus ambientes.
+-   Criar uma biblioteca de testes reutilizáveis.
+-   Registrar um deploy.
+-   Selecionar os testes que devem ser executados.
+-   Consultar instruções e baixar arquivos de referência.
+-   Registrar manualmente os resultados.
+-   Anexar evidências e observações.
+-   Visualizar o andamento e o resultado consolidado.
+-   Consultar o histórico sem perder os resultados de execuções
+    anteriores.
+
+------------------------------------------------------------------------
+
+OBSERVAÇÕES DE ARQUITETURA E VISÃO FUTURA
+
+Estas observações devem orientar as decisões técnicas desde o início,
+mas não devem aumentar desnecessariamente o escopo do MVP.
+
+A. Separar testes padrões e testes específicos do deploy
+
+Manter dois grupos distintos de validação. Os testes padrões verificam a
+saúde dos fluxos existentes; os testes específicos verificam as
+alterações daquele deploy. Um deploy poderá selecionar todos ou apenas
+parte dos testes padrões, conforme criticidade e risco.
+
+B. Preservar versões dos testes
+
+Cada execução deve registrar a versão exata da definição do teste
+utilizada. Alterar um teste no futuro não pode modificar retroativamente
+o histórico de execuções anteriores.
+
+C. Construir o comparador como componente independente
+
+O mecanismo de comparação deve ser reutilizável e não ficar preso ao
+fluxo de deploy. Isso permitirá que outras funcionalidades, inclusive a
+IA, utilizem os mesmos recursos de comparação.
+
+D. Preparar a arquitetura para múltiplos produtos
+
+Mesmo começando com um produto, as entidades centrais devem possuir
+relacionamentos que permitam separar dados, ambientes, configurações,
+testes e integrações por produto. Evitar regras de negócio fixas para um
+único sistema.
+
+E. Planejar APIs e MCP, sem implementar o MCP agora
+
+Manter os dados e as operações acessíveis por serviços e APIs bem
+definidos. Isso facilitará uma futura camada MCP, sem antecipar
+complexidade antes de existir uma necessidade concreta.
+
+F. IA como apoio, não como autoridade de aprovação
+
+A IA poderá sugerir, resumir, comparar e apontar riscos. A aprovação
+final de um deploy deverá ser realizada por uma pessoa autorizada. As
+sugestões da IA devem ser rastreáveis e, sempre que possível,
+acompanhadas das informações que as fundamentaram.
+
+G. Evolução de testes manuais para automatizados
+
+Modelar os casos de teste com passos, pré-condições, dados de entrada e
+resultados esperados estruturados. Isso permitirá transformar
+gradualmente testes manuais em automatizados, inclusive com Playwright,
+sem perder a biblioteca e o histórico.
+
+H. Segurança e rastreabilidade
+
+Planejar desde o início permissões por usuário, proteção de credenciais,
+controle de acesso aos ambientes, registro de alterações e histórico de
+aprovações. A integração com JIRA e outros serviços deverá utilizar
+mecanismos seguros de autenticação.
+
+I. Escolher um fluxo real como piloto
+
+Para validar o MVP, priorizar um fluxo representativo do produto
+inicial, preferencialmente envolvendo upload, processamento, edição e
+exportação de arquivos. Esse cenário permitirá testar a gestão dos casos
+de teste, o uso de arquivos-base e, futuramente, a comparação de
+resultados.
+
+J. Evitar antecipar funcionalidades futuras
+
+JIRA, comparadores avançados, IA, MCP, automação de navegador e Release
+Notes fazem parte da visão do produto, mas não precisam estar
+implementados no MVP. A arquitetura deve permitir sua inclusão futura
+sem transformar a primeira entrega em um projeto excessivamente
+complexo.
+
+------------------------------------------------------------------------
+
+Orientação final: este documento é a referência inicial do projeto.
+Sempre que uma decisão técnica ou funcional for tomada, avalie se ela
+atende ao MVP e se preserva os caminhos de evolução descritos nas
+observações. Se houver conflito entre a visão futura e a simplicidade da
+primeira entrega, priorize um MVP funcional, sem fechar portas para a
+expansão.
