@@ -18,12 +18,12 @@ Marque `[x]` ao concluir. Cada tarefa vira uma branch e um Pull Request.
 - [ ] 1.4 Cadastrar o produto piloto
 
 ## Etapa 2: Biblioteca de testes
-- [ ] 2.1 Interface `FileStorage` e `LocalFileStorage` (R8)
-- [ ] 2.2 Upload e download autenticados, com SHA-256 e limite configurável
-- [ ] 2.3 Modelo e API de testes com versões imutáveis (R3)
-- [ ] 2.4 Anexar arquivos de entrada, referência e apoio às versões
-- [ ] 2.5 Telas de lista, filtro, edição e histórico de versões
-- [ ] 2.6 Testes automatizados do versionamento imutável
+- [x] 2.1 Interface `FileStorage` e `LocalFileStorage` (R8)
+- [x] 2.2 Upload e download autenticados, com SHA-256 e limite configurável
+- [x] 2.3 Modelo e API de testes com versões imutáveis (R3)
+- [x] 2.4 Anexar arquivos de entrada, referência e apoio às versões
+- [x] 2.5 Telas de lista, filtro, edição e histórico de versões
+- [x] 2.6 Testes automatizados do versionamento imutável
 
 ## Etapa 3: Deploys e checklist
 - [ ] 3.1 Modelo e API de deploys e itens de demanda (R4)

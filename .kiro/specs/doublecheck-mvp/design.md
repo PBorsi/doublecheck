@@ -38,8 +38,8 @@ Cada módulo contém `models.py`, `schemas.py`, `service.py` e `router.py`. Os r
 - `environments(id, product_id, name, type, url)`
 - `product_modules(id, product_id, name)`
 - `test_categories(id, product_id, name)`
-- `test_cases(id, product_id, module_id, category_id, execution_type, current_version_id, active)`
-- `test_case_versions(id, test_case_id, version_no, name, description, objective, preconditions, steps_json, expected_result, expected_evidence, criticality, est_minutes, created_by, created_at)`. Imutável.
+- `test_cases(id, product_id, module_id, category_id, execution_type, active)`. A versão vigente é a de maior `version_no`, sem `current_version_id`, para evitar chave circular e inconsistência
+- `test_case_versions(id, test_case_id, version_no, name, description, objective, preconditions, steps, expected_result, expected_evidence, criticality, est_minutes, created_by, created_at)`. Imutável.
 - `files(id, storage_key, filename, size, sha256, mime, uploaded_by, created_at)`
 - `test_case_version_files(version_id, file_id, role)`, role em `entrada|referencia|apoio`.
 - `deploys(id, product_id, environment_id, version_label, deployed_at, responsible_id, description, status, decided_by, decided_at, decision_note)`
