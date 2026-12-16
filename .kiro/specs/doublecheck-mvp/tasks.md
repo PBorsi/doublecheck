@@ -12,9 +12,9 @@ Marque `[x]` ao concluir. Cada tarefa vira uma branch e um Pull Request.
 - [x] 0.7 Documentar no README como instalar e rodar
 
 ## Etapa 1: Produtos e ambientes
-- [ ] 1.1 CRUD de produtos (R2)
-- [ ] 1.2 CRUD de ambientes, módulos e categorias por produto
-- [ ] 1.3 Telas de produtos, ambientes, módulos e categorias
+- [x] 1.1 CRUD de produtos (R2)
+- [x] 1.2 CRUD de ambientes, módulos e categorias por produto
+- [x] 1.3 Telas de produtos, ambientes, módulos e categorias
 - [ ] 1.4 Cadastrar o produto piloto
 
 ## Etapa 2: Biblioteca de testes

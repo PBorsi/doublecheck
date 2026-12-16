@@ -43,3 +43,11 @@ button:disabled { opacity: 0.6; cursor: default; }
 button.secundario { background: transparent; color: var(--cor-primaria); border: 1px solid var(--cor-primaria); }
 
 .erro { color: var(--cor-erro); margin: 4px 0; }
+
+.menu { display: flex; gap: 16px; margin-left: 16px; }
+.lista { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.linha { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.muted { color: #5b6676; }
+.bloco { background: #fff; border: 1px solid #dde2ea; border-radius: 8px; padding: 16px; margin: 16px 0; }
+.formulario { display: flex; flex-direction: column; gap: 8px; max-width: 480px; }
+select { padding: 10px; border: 1px solid #b7c0cd; border-radius: 6px; font: inherit; }

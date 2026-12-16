@@ -1,4 +1,4 @@
-import { Navigate, Outlet } from 'react-router-dom'
+import { Link, Navigate, Outlet } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 
 export default function Layout() {
@@ -11,6 +11,10 @@ export default function Layout() {
     <div className="app">
       <header className="topo">
         <strong>DoubleCheck</strong>
+        <nav aria-label="Principal" className="menu">
+          <Link to="/">Início</Link>
+          <Link to="/produtos">Produtos</Link>
+        </nav>
         <span className="espaco" />
         <span>{usuario.name}</span>
         <button type="button" className="secundario" onClick={sair}>

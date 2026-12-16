@@ -40,5 +40,6 @@ export async function chamarApi<T>(
     }
     throw new ErroApi(resposta.status, mensagem)
   }
+  if (resposta.status === 204) return undefined as T
   return resposta.json() as Promise<T>
 }
