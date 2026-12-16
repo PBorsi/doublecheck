@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 Criticidade = Literal["critica", "alta", "media", "baixa"]
 TipoExecucao = Literal["manual", "automatizado", "parcial"]
 PapelArquivo = Literal["entrada", "referencia", "apoio"]
+TipoTeste = Literal["padrao", "especifico"]
 
 
 class Passo(BaseModel):
@@ -25,6 +26,7 @@ class TesteIn(BaseModel):
     module_id: int | None = None
     category_id: int | None = None
     execution_type: TipoExecucao = "manual"
+    kind: TipoTeste = "padrao"
     active: bool = True
 
     name: str = Field(max_length=200)
@@ -80,6 +82,7 @@ class TesteOut(BaseModel):
     module_id: int | None
     category_id: int | None
     execution_type: str
+    kind: str
     active: bool
     version: VersaoOut
 
@@ -90,6 +93,7 @@ class TesteResumo(BaseModel):
     module_id: int | None
     category_id: int | None
     execution_type: str
+    kind: str
     criticality: str
     est_minutes: int | None
     version_no: int

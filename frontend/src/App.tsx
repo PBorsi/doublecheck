@@ -1,6 +1,9 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthContext'
 import Layout from './components/Layout'
+import DeployDetalhe from './pages/DeployDetalhe'
+import DeployForm from './pages/DeployForm'
+import Deploys from './pages/Deploys'
 import Inicio from './pages/Inicio'
 import Login from './pages/Login'
 import ProdutoDetalhe from './pages/ProdutoDetalhe'
@@ -16,6 +19,9 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route element={<Layout />}>
             <Route index element={<Inicio />} />
+            <Route path="deploys" element={<Deploys />} />
+            <Route path="deploys/novo" element={<DeployForm />} />
+            <Route path="deploys/:id" element={<DeployDetalhe />} />
             <Route path="produtos" element={<Produtos />} />
             <Route path="produtos/:id" element={<ProdutoDetalhe />} />
             <Route path="produtos/:id/testes" element={<Testes />} />

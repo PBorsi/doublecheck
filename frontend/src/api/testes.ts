@@ -2,6 +2,7 @@ import { chamarApi } from './client'
 
 export type Criticidade = 'critica' | 'alta' | 'media' | 'baixa'
 export type TipoExecucao = 'manual' | 'automatizado' | 'parcial'
+export type TipoTeste = 'padrao' | 'especifico'
 export type PapelArquivo = 'entrada' | 'referencia' | 'apoio'
 
 export const ROTULO_CRITICIDADE: Record<Criticidade, string> = {
@@ -38,6 +39,7 @@ export interface TesteEntrada {
   module_id: number | null
   category_id: number | null
   execution_type: TipoExecucao
+  kind: TipoTeste
   active: boolean
   name: string
   description: string
@@ -75,6 +77,7 @@ export interface Teste {
   module_id: number | null
   category_id: number | null
   execution_type: TipoExecucao
+  kind: TipoTeste
   active: boolean
   version: Versao
 }
@@ -85,6 +88,7 @@ export interface TesteResumo {
   module_id: number | null
   category_id: number | null
   execution_type: TipoExecucao
+  kind: TipoTeste
   criticality: Criticidade
   est_minutes: number | null
   version_no: number
@@ -104,6 +108,7 @@ export interface Filtros {
   category_id?: string
   criticality?: string
   q?: string
+  tipo?: 'padrao' | 'especifico' | 'todos'
   incluir_inativos?: boolean
 }
 
@@ -113,6 +118,7 @@ export const listarTestes = (produtoId: number, f: Filtros) => {
   if (f.category_id) params.set('category_id', f.category_id)
   if (f.criticality) params.set('criticality', f.criticality)
   if (f.q) params.set('q', f.q)
+  if (f.tipo) params.set('tipo', f.tipo)
   if (f.incluir_inativos) params.set('incluir_inativos', 'true')
   return chamarApi<TesteResumo[]>('GET', `/products/${produtoId}/tests?${params}`)
 }

@@ -1,3 +1,5 @@
+from typing import Literal
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
@@ -34,12 +36,14 @@ def listar(
     criticality: Criticidade | None = None,
     q: str | None = None,
     incluir_inativos: bool = False,
+    tipo: Literal["padrao", "especifico", "todos"] = "padrao",
     db: Session = Depends(get_db),
 ):
     try:
         return service.listar_testes(
             db, product_id, module_id=module_id, category_id=category_id,
             criticality=criticality, busca=q, incluir_inativos=incluir_inativos,
+            kind=None if tipo == "todos" else tipo,
         )
     except NaoEncontrado as exc:
         raise _traduzir(exc)

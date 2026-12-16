@@ -26,10 +26,10 @@ Marque `[x]` ao concluir. Cada tarefa vira uma branch e um Pull Request.
 - [x] 2.6 Testes automatizados do versionamento imutável
 
 ## Etapa 3: Deploys e checklist
-- [ ] 3.1 Modelo e API de deploys e itens de demanda (R4)
-- [ ] 3.2 Montagem do checklist com testes padrão e específicos (R5)
-- [ ] 3.3 Telas de criação, lista e detalhe do deploy
-- [ ] 3.4 Testes automatizados do isolamento por produto
+- [x] 3.1 Modelo e API de deploys e itens de demanda (R4)
+- [x] 3.2 Montagem do checklist com testes padrão e específicos (R5)
+- [x] 3.3 Telas de criação, lista e detalhe do deploy
+- [x] 3.4 Testes automatizados do isolamento por produto
 
 ## Etapa 4: Execução manual
 - [ ] 4.1 API de execução: resultado, observações, anexos e histórico de eventos (R6)
@@ -47,5 +47,5 @@ Marque `[x]` ao concluir. Cada tarefa vira uma branch e um Pull Request.
 ## Pendências de decisão
 - [ ] Forma de acesso dos colegas (rede local, Tailscale ou Cloudflare Tunnel)
 - [ ] Controle de tarefas: JIRA ou Issues do GitHub
-- [ ] Testes padrão pré-selecionados no deploy: todos ou só Crítica e Alta
+- [x] Testes padrão pré-selecionados no deploy: todos vêm marcados, com atalhos "Só Crítica e Alta" e "Nenhum"
 - [ ] Fluxo e arquivos do piloto (Paulo fornece)

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { adicionarAoChecklist } from '../api/deploys'
 import { baixarArquivo, enviarArquivo } from '../api/client'
 import { listarItens } from '../api/produtos'
 import type { ItemNomeado } from '../api/produtos'
@@ -21,6 +22,7 @@ import type {
   Teste,
   TesteEntrada,
   TipoExecucao,
+  TipoTeste,
   Versao,
   VersaoResumo,
 } from '../api/testes'
@@ -30,6 +32,7 @@ const VAZIO: TesteEntrada = {
   module_id: null,
   category_id: null,
   execution_type: 'manual',
+  kind: 'padrao',
   active: true,
   name: '',
   description: '',
@@ -52,6 +55,7 @@ function paraEntrada(t: Teste): { form: TesteEntrada; arquivos: ArquivoTeste[] }
       module_id: t.module_id,
       category_id: t.category_id,
       execution_type: t.execution_type,
+      kind: t.kind,
       active: t.active,
       name: v.name,
       description: v.description,
@@ -73,8 +77,13 @@ export default function TesteForm() {
   const produtoId = Number(params.id)
   const testeId = params.tid ? Number(params.tid) : null
   const navegar = useNavigate()
+  const [busca] = useSearchParams()
+  const deployOrigem = busca.get('deploy') ? Number(busca.get('deploy')) : null
 
-  const [form, setForm] = useState<TesteEntrada>(VAZIO)
+  const [form, setForm] = useState<TesteEntrada>(() => ({
+    ...VAZIO,
+    kind: busca.get('tipo') === 'especifico' ? 'especifico' : 'padrao',
+  }))
   const [arquivos, setArquivos] = useState<ArquivoTeste[]>([])
   const [modulos, setModulos] = useState<ItemNomeado[]>([])
   const [categorias, setCategorias] = useState<ItemNomeado[]>([])
@@ -161,6 +170,11 @@ export default function TesteForm() {
     try {
       if (testeId === null) {
         const criado = await criarTeste(produtoId, form)
+        if (deployOrigem !== null) {
+          await adicionarAoChecklist(deployOrigem, criado.id)
+          navegar(`/deploys/${deployOrigem}`, { replace: true })
+          return
+        }
         navegar(`/produtos/${produtoId}/testes/${criado.id}`, { replace: true })
         return
       }
@@ -267,6 +281,17 @@ export default function TesteForm() {
                   {r}
                 </option>
               ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="t-kind">Tipo do teste</label>
+            <select
+              id="t-kind"
+              value={form.kind}
+              onChange={(e) => alterar('kind', e.target.value as TipoTeste)}
+            >
+              <option value="padrao">Padrão (regressão)</option>
+              <option value="especifico">Específico de deploy</option>
             </select>
           </div>
           <div>

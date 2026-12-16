@@ -97,6 +97,15 @@ export default function Testes() {
             </option>
           ))}
         </select>
+        <select
+          aria-label="Tipo"
+          value={filtros.tipo ?? 'padrao'}
+          onChange={(e) => setFiltros({ ...filtros, tipo: e.target.value as Filtros['tipo'] })}
+        >
+          <option value="padrao">Testes padrão</option>
+          <option value="especifico">Testes específicos</option>
+          <option value="todos">Todos</option>
+        </select>
         <label className="linha">
           <input
             type="checkbox"

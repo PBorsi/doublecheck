@@ -23,6 +23,8 @@ class TestCase(Base):
     module_id: Mapped[int | None] = mapped_column(ForeignKey("product_modules.id"))
     category_id: Mapped[int | None] = mapped_column(ForeignKey("test_categories.id"))
     execution_type: Mapped[str] = mapped_column(String(20), default="manual")
+    # padrao = regressão reutilizável; especifico = criado para validar demandas de um deploy
+    kind: Mapped[str] = mapped_column(String(12), default="padrao", server_default="padrao")
     active: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_agora)
 

@@ -13,6 +13,7 @@ export default function Layout() {
         <strong>DoubleCheck</strong>
         <nav aria-label="Principal" className="menu">
           <Link to="/">Início</Link>
+          <Link to="/deploys">Deploys</Link>
           <Link to="/produtos">Produtos</Link>
         </nav>
         <span className="espaco" />

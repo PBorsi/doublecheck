@@ -68,6 +68,7 @@ def _montar(db: Session, caso: TestCase, versao: TestCaseVersion) -> dict:
         "module_id": caso.module_id,
         "category_id": caso.category_id,
         "execution_type": caso.execution_type,
+        "kind": caso.kind,
         "active": caso.active,
         "version": _versao_dict(db, versao),
     }
@@ -88,6 +89,7 @@ def listar_testes(
     criticality: str | None = None,
     busca: str | None = None,
     incluir_inativos: bool = False,
+    kind: str | None = "padrao",
 ) -> list[dict]:
     obter_produto(db, product_id)
     v2 = aliased(TestCaseVersion)
@@ -111,6 +113,8 @@ def listar_testes(
     )
     if not incluir_inativos:
         consulta = consulta.where(TestCase.active.is_(True))
+    if kind:
+        consulta = consulta.where(TestCase.kind == kind)
     if module_id is not None:
         consulta = consulta.where(TestCase.module_id == module_id)
     if category_id is not None:
@@ -123,7 +127,7 @@ def listar_testes(
     return [
         {
             "id": c.id, "name": v.name, "module_id": c.module_id,
-            "category_id": c.category_id, "execution_type": c.execution_type,
+            "category_id": c.category_id, "execution_type": c.execution_type, "kind": c.kind,
             "criticality": v.criticality, "est_minutes": v.est_minutes,
             "version_no": v.version_no, "active": c.active,
         }
@@ -209,6 +213,7 @@ def criar_teste(db: Session, product_id: int, dados: TesteIn, ator_id: int) -> d
         module_id=dados.module_id,
         category_id=dados.category_id,
         execution_type=dados.execution_type,
+        kind=dados.kind,
         active=dados.active,
     )
     db.add(caso)
@@ -232,7 +237,7 @@ def atualizar_teste(
 
     # Classificação: altera o teste, sem criar versão.
     mudancas = {}
-    for campo in ("module_id", "category_id", "execution_type", "active"):
+    for campo in ("module_id", "category_id", "execution_type", "kind", "active"):
         novo = getattr(dados, campo)
         antigo = getattr(caso, campo)
         if novo != antigo:
