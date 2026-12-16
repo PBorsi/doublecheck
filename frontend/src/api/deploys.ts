@@ -46,7 +46,9 @@ export interface ItemChecklist {
   module_id: number | null
   category_id: number | null
   result: ResultadoExecucao
+  estado: 'pendente' | 'em_andamento' | 'concluido'
   executed_by: number | null
+  started_at: string | null
   finished_at: string | null
 }
 

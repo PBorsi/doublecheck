@@ -73,7 +73,9 @@ class ChecklistOut(BaseModel):
     module_id: int | None
     category_id: int | None
     result: str
+    estado: str
     executed_by: int | None
+    started_at: datetime | None
     finished_at: datetime | None
 
 

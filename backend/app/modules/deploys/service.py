@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.modules.audit import service as auditoria
 from app.modules.deploys.models import STATUS_DECIDIDOS, Deploy, DeployItem
 from app.modules.deploys.schemas import DeployCreate, DeployUpdate
-from app.modules.executions.models import Execution
+from app.modules.executions.models import Execution, estado_da_execucao
 from app.modules.identity.models import User
 from app.modules.products.models import Environment
 from app.modules.products.service import Conflito, NaoEncontrado, obter_produto
@@ -82,7 +82,8 @@ def _checklist(db: Session, deploy_id: int) -> list[dict]:
             "execution_id": e.id, "test_case_id": c.id, "name": v.name, "kind": c.kind,
             "scope": e.scope, "criticality": v.criticality, "version_no": v.version_no,
             "module_id": c.module_id, "category_id": c.category_id, "result": e.result,
-            "executed_by": e.executed_by, "finished_at": e.finished_at,
+            "estado": estado_da_execucao(e.result, e.started_at),
+            "executed_by": e.executed_by, "started_at": e.started_at, "finished_at": e.finished_at,
         }
         for e, v, c in linhas
     ]

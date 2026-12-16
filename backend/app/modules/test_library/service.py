@@ -147,6 +147,11 @@ def listar_versoes(db: Session, product_id: int, test_id: int) -> list[TestCaseV
     )
 
 
+def dados_da_versao(db: Session, versao: TestCaseVersion) -> dict:
+    """Conteúdo completo de uma versão, com arquivos. Usado por outros módulos."""
+    return _versao_dict(db, versao)
+
+
 def obter_versao(db: Session, product_id: int, test_id: int, version_no: int) -> dict:
     obter_produto(db, product_id)
     caso = _obter_caso(db, product_id, test_id)

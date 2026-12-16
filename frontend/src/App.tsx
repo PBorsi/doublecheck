@@ -4,6 +4,7 @@ import Layout from './components/Layout'
 import DeployDetalhe from './pages/DeployDetalhe'
 import DeployForm from './pages/DeployForm'
 import Deploys from './pages/Deploys'
+import ExecucaoDetalhe from './pages/ExecucaoDetalhe'
 import Inicio from './pages/Inicio'
 import Login from './pages/Login'
 import ProdutoDetalhe from './pages/ProdutoDetalhe'
@@ -19,6 +20,7 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route element={<Layout />}>
             <Route index element={<Inicio />} />
+            <Route path="execucoes/:id" element={<ExecucaoDetalhe />} />
             <Route path="deploys" element={<Deploys />} />
             <Route path="deploys/novo" element={<DeployForm />} />
             <Route path="deploys/:id" element={<DeployDetalhe />} />

@@ -32,10 +32,10 @@ Marque `[x]` ao concluir. Cada tarefa vira uma branch e um Pull Request.
 - [x] 3.4 Testes automatizados do isolamento por produto
 
 ## Etapa 4: Execução manual
-- [ ] 4.1 API de execução: resultado, observações, anexos e histórico de eventos (R6)
-- [ ] 4.2 Tela de execução com instruções, downloads, uploads e resultado
-- [ ] 4.3 Regra de observação obrigatória para Reprovado e Bloqueado
-- [ ] 4.4 Indicadores de pendente, em andamento e concluído na lista
+- [x] 4.1 API de execução: resultado, observações, anexos e histórico de eventos (R6)
+- [x] 4.2 Tela de execução com instruções, downloads, uploads e resultado
+- [x] 4.3 Regra de observação obrigatória para Reprovado e Bloqueado
+- [x] 4.4 Indicadores de pendente, em andamento e concluído na lista
 
 ## Etapa 5: Decisão, dashboard e histórico
 - [ ] 5.1 Consolidado do deploy e status sugerido (R7)

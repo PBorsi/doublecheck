@@ -8,6 +8,7 @@ from app.core.config import get_settings
 from app.core.logging import configurar_logging
 from app.modules.identity.router import router as identity_router
 from app.modules.deploys.router import router as deploys_router
+from app.modules.executions.router import router as executions_router
 from app.modules.files.router import router as files_router
 from app.modules.products.router import router as products_router
 from app.modules.test_library.router import router as test_library_router
@@ -51,4 +52,5 @@ app.include_router(identity_router, prefix="/api")
 app.include_router(products_router, prefix="/api")
 app.include_router(files_router, prefix="/api")
 app.include_router(deploys_router, prefix="/api")
+app.include_router(executions_router, prefix="/api")
 app.include_router(test_library_router, prefix="/api")

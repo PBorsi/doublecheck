@@ -15,6 +15,7 @@ import { listarItens, obterProduto, ROTULO_AMBIENTE } from '../api/produtos'
 import type { Ambiente, ItemNomeado, Produto } from '../api/produtos'
 import { listarTestes, ROTULO_CRITICIDADE } from '../api/testes'
 import type { TesteResumo } from '../api/testes'
+import { ROTULO_ESTADO } from '../api/execucoes'
 import ItensDemanda from '../components/ItensDemanda'
 
 const DECIDIDOS = ['aprovado', 'aprovado_com_ressalvas', 'reprovado']
@@ -209,6 +210,11 @@ export default function DeployDetalhe() {
 
       <section className="bloco">
         <h2>Checklist de validação</h2>
+        {deploy.checklist.length > 0 && (
+          <p className="muted">
+            {deploy.checklist.filter((i) => i.estado === 'concluido').length} de {deploy.checklist.length} concluídos
+          </p>
+        )}
         {deploy.checklist.length === 0 ? (
           <p className="muted">Nenhum teste no checklist.</p>
         ) : (
@@ -227,12 +233,16 @@ export default function DeployDetalhe() {
             <tbody>
               {deploy.checklist.map((i) => (
                 <tr key={i.execution_id}>
-                  <td>{i.name}</td>
+                  <td>
+                    <Link to={`/execucoes/${i.execution_id}`}>{i.name}</Link>
+                  </td>
                   <td>{i.scope === 'padrao' ? 'Regressão' : 'Específico'}</td>
                   <td>{rotuloModulo(i.module_id)}</td>
                   <td>{ROTULO_CRITICIDADE[i.criticality]}</td>
                   <td>v{i.version_no}</td>
-                  <td>{ROTULO_RESULTADO[i.result]}</td>
+                  <td>
+                    {i.estado === 'concluido' ? ROTULO_RESULTADO[i.result] : ROTULO_ESTADO[i.estado]}
+                  </td>
                   <td>
                     {!travado && i.result === 'nao_executado' && (
                       <button
