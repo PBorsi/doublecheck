@@ -5,6 +5,8 @@ import Inicio from './pages/Inicio'
 import Login from './pages/Login'
 import ProdutoDetalhe from './pages/ProdutoDetalhe'
 import Produtos from './pages/Produtos'
+import TesteForm from './pages/TesteForm'
+import Testes from './pages/Testes'
 
 export default function App() {
   return (
@@ -16,6 +18,9 @@ export default function App() {
             <Route index element={<Inicio />} />
             <Route path="produtos" element={<Produtos />} />
             <Route path="produtos/:id" element={<ProdutoDetalhe />} />
+            <Route path="produtos/:id/testes" element={<Testes />} />
+            <Route path="produtos/:id/testes/novo" element={<TesteForm />} />
+            <Route path="produtos/:id/testes/:tid" element={<TesteForm />} />
           </Route>
         </Routes>
       </BrowserRouter>

@@ -95,6 +95,9 @@ export default function ProdutoDetalhe() {
         </div>
       </form>
 
+      <p>
+        <Link to={`/produtos/${produtoId}/testes`}>Abrir biblioteca de testes</Link>
+      </p>
       <Ambientes produtoId={produtoId} />
       <ListaNomeada produtoId={produtoId} colecao="modules" titulo="Módulos" rotuloSingular="módulo" />
       <ListaNomeada

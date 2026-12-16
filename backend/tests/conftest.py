@@ -4,6 +4,7 @@ import os
 os.environ["SECRET_KEY"] = "chave-de-teste-com-mais-de-trinta-e-dois-caracteres"
 os.environ["DATABASE_URL"] = "sqlite://"
 os.environ["LOG_DIR"] = "logs-teste"
+os.environ["MAX_UPLOAD_MB"] = "1"
 
 import pytest
 from fastapi.testclient import TestClient
@@ -11,13 +12,14 @@ from sqlalchemy.pool import StaticPool
 
 from app.core import database
 from app.core.database import Base, get_db
+from app.modules.files.storage import LocalFileStorage, obter_storage
 from app.main import app
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 
 @pytest.fixture
-def client():
+def client(tmp_path):
     engine = create_engine(
         "sqlite://",
         connect_args={"check_same_thread": False},
@@ -34,6 +36,7 @@ def client():
             db.close()
 
     app.dependency_overrides[get_db] = _get_db
+    app.dependency_overrides[obter_storage] = lambda: LocalFileStorage(tmp_path / "storage")
     app.state.sessao_teste = Sessao
     with TestClient(app) as c:
         yield c
